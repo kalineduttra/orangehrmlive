@@ -13,6 +13,7 @@ module.exports = defineConfig({
       html: true,
       json: false,
       timestamp: "mmddyyyy_HHMMss"
-    }
+    },
+    baseUrl: 'https://opensource-demo.orangehrmlive.com/web/index.php'
   },
 });

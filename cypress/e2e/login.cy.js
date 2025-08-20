@@ -1,6 +1,4 @@
 const { validUser, validPassword, invalidUser, invalidPassword, caseSensitivePassword } = Cypress.env()
-const invalidCredentialMessage = 'Invalid credentials'
-const requiredMessage = 'Required'
 
 describe('Given that the user is on the login screen', () => {
   beforeEach(() => {
@@ -15,6 +13,9 @@ describe('Given that the user is on the login screen', () => {
   })
 
   context('When the user fills in the field incorrectly', () => {
+    const invalidCredentialMessage = 'Invalid credentials'
+    const requiredMessage = 'Required'
+    
     it('Invalid Username', () => {
       cy.login(invalidUser, validPassword)
       cy.contains(invalidCredentialMessage).should('be.visible')

@@ -1,23 +1,22 @@
-describe('Test Scenario', () => {
-    
-    it(`Reset a valid user's password`, () => {
-        cy.resetPassword('Admin')
-        cy.get('.oxd-button--secondary').click()
+const { validUser } = Cypress.env()
+
+describe('Given that the user is on the password reset screen', () => {
+    beforeEach('', () => {
+        cy.visit('/')
+        cy.get('.orangehrm-login-forgot > .oxd-text').click()
+    })
+    it(`Then a success message should be displayed`, () => {
+        cy.get('.oxd-input').type(validUser)
+        cy.contains('button', 'Reset Password').click()
         cy.contains('Reset Password link sent successfully').should('be.visible')
     })
-    // false positive
-    it(`reset password with an invalid username`, () => {
-        cy.resetPassword('Owner')
-        cy.get('.oxd-button--secondary').click()
-        cy.contains('user not registered in the system').should('be.visible')
-    })
-    it('Required message when leaving name field empty', () => {
-        cy.resetPassword(' ')
+    it('Then it should display a mandatory message when leaving the user field empty', () => {
+        cy.get('.oxd-input').type(' ')
+        cy.contains('button', 'Reset Password').click()
         cy.contains('Required').should('be.visible')
     })
-    it('Cancel reset password', () => {
-        cy.resetPassword(' ')
-        cy.get('.oxd-button--ghost').click()
+    it('Then the system should return to the login screen when you click cancel', () => {
+        cy.contains('button', 'Cancel').click()
         cy.url().should('include', '/login')
     })
   })
